@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>AURASHOP — Luxe & Raffinement</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --gold:#C9A84C;--gold-light:#E8D5A3;--gold-dark:#8B6914;
+  --cream:#FAF8F3;--cream2:#F2EFE8;--cream3:#E8E3D8;
+  --noir:#0A0A0A;--dark:#111118;--dark2:#1A1A24;
+  --text:#1A1714;--text2:#5A5650;--text3:#9A9790;
+  --r:14px;--r2:10px;--r3:30px;
+  --shadow:0 4px 24px rgba(0,0,0,0.08);--shadow2:0 8px 40px rgba(0,0,0,0.12);
+}
+html,body{background:var(--cream);color:var(--text);font-family:'DM Sans',sans-serif;font-size:14px;min-height:100vh;}
+h1,h2,h3,.serif{font-family:'Cormorant Garamond',serif;}
+
+/* TOPBAR */
+.topbar{position:sticky;top:0;z-index:100;background:rgba(250,248,243,0.95);backdrop-filter:blur(12px);border-bottom:1px solid rgba(201,168,76,0.2);padding:0 20px;height:60px;display:flex;align-items:center;gap:14px;}
+.logo{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:600;color:var(--gold);letter-spacing:3px;flex:1;}
+.topbar-icons{display:flex;align-items:center;gap:4px;}
+.icon-btn{width:40px;height:40px;display:flex;align-items:center;justify-content:center;border-radius:50%;background:transparent;border:none;cursor:pointer;font-size:18px;transition:background 0.2s;position:relative;}
+.icon-btn:hover{background:rgba(201,168,76,0.1);}
+.cart-count{position:absolute;top:4px;right:4px;width:16px;height:16px;border-radius:50%;background:var(--gold);color:var(--noir);font-size:9px;font-weight:600;display:flex;align-items:center;justify-content:center;font-family:'DM Sans',sans-serif;}
+
+/* HERO */
+.hero{background:var(--dark);color:var(--cream);padding:60px 24px 50px;text-align:center;position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;top:-60px;left:-60px;width:300px;height:300px;border-radius:50%;background:rgba(201,168,76,0.06);pointer-events:none;}
+.hero::after{content:'';position:absolute;bottom:-40px;right:-40px;width:200px;height:200px;border-radius:50%;background:rgba(124,92,191,0.08);pointer-events:none;}
+.hero-badge{display:inline-block;background:rgba(201,168,76,0.15);border:1px solid rgba(201,168,76,0.3);color:var(--gold);font-size:9px;letter-spacing:4px;text-transform:uppercase;padding:6px 16px;border-radius:20px;margin-bottom:20px;}
+.hero h1{font-size:44px;font-weight:300;color:var(--cream);letter-spacing:4px;line-height:1.1;margin-bottom:12px;}
+.hero h1 em{font-style:italic;color:var(--gold);}
+.hero p{font-size:13px;color:rgba(240,237,232,0.6);letter-spacing:2px;text-transform:uppercase;margin-bottom:28px;}
+.hero-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;}
+.btn{padding:12px 24px;border-radius:var(--r3);border:none;cursor:pointer;font-size:12px;font-family:'DM Sans',sans-serif;transition:all 0.25s;font-weight:500;letter-spacing:0.5px;}
+.btn-gold{background:var(--gold);color:var(--noir);}
+.btn-gold:hover{background:var(--gold-light);transform:translateY(-1px);}
+.btn-outline-light{background:transparent;color:var(--cream);border:1px solid rgba(240,237,232,0.3);}
+.btn-outline-light:hover{border-color:var(--gold);color:var(--gold);}
+.btn-outline-dark{background:transparent;color:var(--text2);border:1px solid rgba(26,23,20,0.2);}
+.btn-outline-dark:hover{border-color:var(--gold);color:var(--gold);}
+.btn-sm{padding:8px 16px;font-size:11px;}
+.btn-full{width:100%;}
+
+/* MARQUEE */
+.marquee-wrap{background:var(--gold);padding:8px 0;overflow:hidden;white-space:nowrap;}
+.marquee{display:inline-block;animation:marquee 22s linear infinite;font-size:11px;color:var(--noir);font-weight:500;letter-spacing:2px;}
+.marquee span{margin:0 32px;}
+@keyframes marquee{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+/* CATEGORY PILLS */
+.cat-scroll{display:flex;gap:10px;overflow-x:auto;padding:20px 20px 4px;scrollbar-width:none;}
+.cat-scroll::-webkit-scrollbar{display:none;}
+.cat-pill{flex-shrink:0;padding:8px 18px;border-radius:var(--r3);border:1px solid rgba(201,168,76,0.25);font-size:12px;cursor:pointer;transition:all 0.2s;white-space:nowrap;background:white;}
+.cat-pill.active,.cat-pill:hover{background:var(--gold);color:var(--noir);border-color:var(--gold);}
+
+/* SECTION TITLE */
+.sec{padding:28px 20px 8px;}
+.sec-title{font-size:28px;font-weight:300;color:var(--text);font-family:'Cormorant Garamond',serif;}
+.sec-sub{font-size:11px;color:var(--text3);letter-spacing:2px;text-transform:uppercase;margin-top:3px;}
+
+/* PRODUCT GRID */
+.product-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;padding:14px 20px 24px;}
+.product-card{background:white;border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow);cursor:pointer;transition:all 0.25s;border:1px solid rgba(201,168,76,0.1);}
+.product-card:hover{box-shadow:var(--shadow2);transform:translateY(-2px);}
+.product-img{height:120px;display:flex;align-items:center;justify-content:center;font-size:44px;background:var(--cream2);position:relative;}
+.product-badge{position:absolute;top:8px;left:8px;background:var(--gold);color:var(--noir);font-size:8px;font-weight:600;padding:2px 8px;border-radius:10px;letter-spacing:0.5px;}
+.product-fav{position:absolute;top:8px;right:8px;width:28px;height:28px;border-radius:50%;background:white;display:flex;align-items:center;justify-content:center;font-size:13px;box-shadow:0 2px 8px rgba(0,0,0,0.1);cursor:pointer;}
+.product-body{padding:12px;}
+.product-name{font-size:12px;font-weight:500;color:var(--text);margin-bottom:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.product-sub{font-size:10px;color:var(--text3);margin-bottom:8px;}
+.product-price{font-size:18px;color:var(--text);font-family:'Cormorant Garamond',serif;font-weight:600;}
+.product-old{font-size:11px;color:var(--text3);text-decoration:line-through;margin-left:4px;}
+.product-stock{font-size:10px;margin-top:2px;}
+.stock-ok{color:#2ECC71;}
+.stock-low{color:#F39C12;}
+.stock-out{color:#E74C3C;}
+.add-btn{margin-top:10px;width:100%;padding:9px;border-radius:var(--r2);background:var(--noir);color:var(--cream);border:none;cursor:pointer;font-size:11px;font-family:'DM Sans',sans-serif;font-weight:500;transition:all 0.2s;letter-spacing:0.5px;}
+.add-btn:hover{background:var(--gold);color:var(--noir);}
+.add-btn:disabled{background:var(--cream3);color:var(--text3);cursor:not-allowed;}
+
+/* FEATURE STRIP */
+.feature-strip{display:grid;grid-template-columns:repeat(2,1fr);gap:0;background:var(--dark2);margin:0;}
+.feature{padding:20px 16px;text-align:center;border-bottom:1px solid rgba(255,255,255,0.06);border-right:1px solid rgba(255,255,255,0.06);}
+.feature:nth-child(even){border-right:none;}
+.feature:nth-child(3),.feature:nth-child(4){border-bottom:none;}
+.feature-icon{font-size:22px;margin-bottom:8px;}
+.feature-title{font-size:12px;font-weight:500;color:var(--cream);}
+.feature-sub{font-size:10px;color:rgba(240,237,232,0.5);margin-top:2px;}
+
+/* CART PANEL */
+.cart-panel{position:fixed;right:-100%;top:0;height:100%;width:100%;max-width:360px;background:var(--cream);z-index:300;transition:right 0.35s cubic-bezier(0.16,1,0.3,1);box-shadow:-8px 0 40px rgba(0,0,0,0.15);display:flex;flex-direction:column;}
+.cart-panel.open{right:0;}
+.cart-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:299;display:none;}
+.cart-overlay.show{display:block;}
+.cart-hdr{padding:20px;border-bottom:1px solid var(--cream3);display:flex;align-items:center;justify-content:space-between;}
+.cart-title{font-size:22px;font-family:'Cormorant Garamond',serif;font-weight:600;}
+.cart-close{background:none;border:none;font-size:22px;cursor:pointer;color:var(--text2);padding:0 4px;}
+.cart-items{flex:1;overflow-y:auto;padding:16px 20px;}
+.cart-item{display:flex;gap:12px;padding:14px 0;border-bottom:1px solid var(--cream3);}
+.cart-item:last-child{border:none;}
+.cart-item-img{width:54px;height:54px;border-radius:var(--r2);background:var(--cream2);display:flex;align-items:center;justify-content:center;font-size:26px;flex-shrink:0;}
+.cart-item-info{flex:1;}
+.cart-item-name{font-size:13px;font-weight:500;color:var(--text);}
+.cart-item-price{font-size:16px;color:var(--text);font-family:'Cormorant Garamond',serif;margin-top:2px;}
+.cart-qty{display:flex;align-items:center;gap:8px;margin-top:6px;}
+.qty-btn{width:24px;height:24px;border-radius:50%;border:1px solid var(--cream3);background:white;cursor:pointer;font-size:14px;display:flex;align-items:center;justify-content:center;transition:all 0.2s;}
+.qty-btn:hover{border-color:var(--gold);color:var(--gold);}
+.qty-val{font-size:13px;font-weight:500;min-width:20px;text-align:center;}
+.cart-item-remove{color:var(--text3);background:none;border:none;cursor:pointer;font-size:16px;padding:4px;margin-left:auto;}
+.cart-footer{padding:20px;border-top:1px solid var(--cream3);}
+.cart-total{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:16px;}
+.cart-total-label{font-size:13px;color:var(--text2);}
+.cart-total-value{font-size:28px;font-family:'Cormorant Garamond',serif;font-weight:600;color:var(--text);}
+.empty-cart{text-align:center;padding:40px 20px;color:var(--text3);}
+.empty-cart-icon{font-size:48px;margin-bottom:16px;display:block;}
+
+/* PRODUCT MODAL */
+.prod-modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:400;display:none;align-items:flex-end;}
+.prod-modal-overlay.open{display:flex;}
+.prod-modal{background:var(--cream);border-radius:var(--r) var(--r) 0 0;width:100%;max-height:85vh;overflow-y:auto;padding:24px;}
+.prod-modal-img{height:160px;background:var(--cream2);border-radius:var(--r);display:flex;align-items:center;justify-content:center;font-size:72px;margin-bottom:20px;}
+.prod-modal-name{font-size:28px;font-family:'Cormorant Garamond',serif;font-weight:600;margin-bottom:4px;}
+.prod-modal-price{font-size:36px;font-family:'Cormorant Garamond',serif;color:var(--text);margin-bottom:14px;}
+.prod-modal-desc{font-size:13px;color:var(--text2);line-height:1.65;margin-bottom:20px;}
+.prod-modal-close{position:absolute;top:16px;right:16px;background:white;border:none;width:36px;height:36px;border-radius:50%;cursor:pointer;font-size:18px;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,0.1);}
+
+/* CHECKOUT */
+.checkout-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:500;display:none;align-items:center;justify-content:center;padding:20px;}
+.checkout-overlay.open{display:flex;}
+.checkout-modal{background:var(--cream);border-radius:var(--r);width:100%;max-width:420px;max-height:88vh;overflow-y:auto;}
+.checkout-hdr{padding:20px;border-bottom:1px solid var(--cream3);display:flex;align-items:center;gap:12px;}
+.checkout-step{font-size:10px;color:var(--text3);letter-spacing:2px;text-transform:uppercase;}
+.checkout-title{font-size:20px;font-family:'Cormorant Garamond',serif;font-weight:600;}
+.checkout-body{padding:20px;}
+.fg{margin-bottom:14px;}
+.fl{font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:1.5px;display:block;margin-bottom:5px;}
+.fi{width:100%;background:white;border:1px solid var(--cream3);border-radius:var(--r2);padding:11px 14px;color:var(--text);font-size:13px;font-family:'DM Sans',sans-serif;outline:none;transition:border 0.2s;}
+.fi:focus{border-color:var(--gold);}
+.fi::placeholder{color:var(--text3);}
+.fi-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.order-summary{background:var(--cream2);border-radius:var(--r2);padding:16px;margin-bottom:16px;}
+
+/* TOAST */
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--noir);color:var(--cream);border-radius:var(--r3);padding:12px 24px;font-size:12px;z-index:9999;opacity:0;transition:all 0.35s cubic-bezier(0.16,1,0.3,1);white-space:nowrap;border:1px solid rgba(201,168,76,0.2);}
+.toast.show{transform:translateX(-50%) translateY(0);opacity:1;}
+
+/* SUCCESS */
+.success-screen{text-align:center;padding:40px 24px;}
+.success-icon{font-size:64px;margin-bottom:20px;display:block;}
+.success-title{font-size:30px;font-family:'Cormorant Garamond',serif;margin-bottom:8px;color:var(--gold);}
+
+/* FOOTER */
+footer{background:var(--noir);color:rgba(240,237,232,0.6);padding:40px 24px 60px;margin-top:40px;}
+.footer-brand{font-size:28px;font-family:'Cormorant Garamond',serif;color:var(--gold);letter-spacing:3px;margin-bottom:8px;}
+.footer-links{display:flex;flex-wrap:wrap;gap:16px;margin-top:24px;font-size:12px;}
+.footer-links a{color:rgba(240,237,232,0.5);text-decoration:none;transition:color 0.2s;}
+.footer-links a:hover{color:var(--gold);}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:3px;}
+::-webkit-scrollbar-track{background:transparent;}
+::-webkit-scrollbar-thumb{background:rgba(201,168,76,0.2);border-radius:2px;}
+
+/* BADGE */
+.badge-strip{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 10px;}
+.mini-badge{background:var(--cream2);border:1px solid var(--cream3);padding:3px 10px;border-radius:20px;font-size:10px;color:var(--text3);}
+
+/* AI ASSISTANT */
+.ai-float{position:fixed;bottom:24px;right:20px;z-index:200;}
+.ai-btn{width:52px;height:52px;border-radius:50%;background:var(--noir);color:var(--gold);border:none;cursor:pointer;font-size:22px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 20px rgba(0,0,0,0.25);transition:all 0.2s;}
+.ai-btn:hover{transform:scale(1.05);}
+.ai-chat-box{position:absolute;bottom:64px;right:0;width:280px;background:white;border-radius:var(--r);box-shadow:var(--shadow2);border:1px solid var(--cream3);display:none;overflow:hidden;}
+.ai-chat-box.open{display:block;}
+.ai-chat-hdr{background:var(--noir);padding:12px 16px;display:flex;align-items:center;gap:8px;}
+.ai-chat-title{font-size:12px;color:var(--cream);font-weight:500;}
+.ai-chat-msgs{height:180px;overflow-y:auto;padding:12px;}
+.ai-msg{margin-bottom:8px;font-size:11px;line-height:1.5;}
+.ai-msg.bot{color:var(--text2);}
+.ai-msg.bot-name{font-size:9px;color:var(--gold);margin-bottom:2px;font-weight:500;}
+.ai-msg.usr{color:var(--text);text-align:right;}
+.ai-chat-inp{display:flex;border-top:1px solid var(--cream3);}
+.ai-chat-inp input{flex:1;border:none;padding:10px 12px;font-size:12px;font-family:'DM Sans',sans-serif;outline:none;background:white;}
+.ai-chat-inp button{padding:10px 14px;background:var(--gold);border:none;cursor:pointer;font-size:12px;color:var(--noir);font-weight:500;}
+.thinking-dots{display:inline-flex;gap:3px;}
+.t-dot{width:4px;height:4px;border-radius:50%;background:var(--text3);animation:tdot 1s infinite;}
+.t-dot:nth-child(2){animation-delay:.15s;}
+.t-dot:nth-child(3){animation-delay:.3s;}
+@keyframes tdot{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <div class="logo">✦ AURASHOP</div>
+  <div class="topbar-icons">
+    <button class="icon-btn" onclick="toggleSearch()">🔍</button>
+    <button class="icon-btn" onclick="openCart()">
+      🛍
+      <span class="cart-count" id="cartCount" style="display:none">0</span>
+    </button>
+    <button class="icon-btn" onclick="showToast('Connectez-vous pour accéder à votre compte')">👤</button>
+  </div>
+</div>
+
+<!-- SEARCH BAR (hidden) -->
+<div id="searchBar" style="display:none;background:white;padding:12px 20px;border-bottom:1px solid var(--cream3);">
+  <input type="text" placeholder="Rechercher montres, bijoux, parfums..." style="width:100%;border:1px solid var(--cream3);border-radius:var(--r3);padding:10px 16px;font-size:13px;font-family:'DM Sans',sans-serif;outline:none;" oninput="filterProducts(this.value)">
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">✦ Nouvelle Collection 2026</div>
+  <h1>L'Art du<br><em>Luxe Authentique</em></h1>
+  <p>Maroquinerie · Joaillerie · Horlogerie</p>
+  <div class="hero-btns">
+    <button class="btn btn-gold" onclick="scrollToProducts()">Découvrir la Collection</button>
+    <button class="btn btn-outline-light" onclick="showToast('Catalogue PDF — téléchargement...')">📖 Catalogue</button>
+  </div>
+</div>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee">
+    <span>✦ Livraison gratuite dès 500 MAD</span>
+    <span>✦ Authenticité garantie</span>
+    <span>✦ Paiement sécurisé CMI / Visa / PayPal</span>
+    <span>✦ Retour 30 jours</span>
+    <span>✦ Livraison gratuite dès 500 MAD</span>
+    <span>✦ Authenticité garantie</span>
+    <span>✦ Paiement sécurisé CMI / Visa / PayPal</span>
+    <span>✦ Retour 30 jours</span>
+  </div>
+</div>
+
+<!-- CATEGORIES -->
+<div class="cat-scroll" id="catScroll">
+  <div class="cat-pill active" onclick="filterCat('all',this)">Tout voir</div>
+  <div class="cat-pill" onclick="filterCat('Montres de Luxe',this)">⌚ Montres</div>
+  <div class="cat-pill" onclick="filterCat('Bijoux',this)">💎 Bijoux</div>
+  <div class="cat-pill" onclick="filterCat('Maroquinerie',this)">👜 Maroquinerie</div>
+  <div class="cat-pill" onclick="filterCat('Parfumerie',this)">🌸 Parfumerie</div>
+  <div class="cat-pill" onclick="filterCat('Accessoires',this)">🔱 Accessoires</div>
+</div>
+
+<!-- PRODUCTS -->
+<div class="sec" id="productsSection">
+  <div class="sec-title">Notre Sélection</div>
+  <div class="sec-sub">Pièces d'exception, sélectionnées avec soin</div>
+</div>
+<div class="product-grid" id="productGrid"></div>
+
+<!-- FEATURES -->
+<div class="feature-strip">
+  <div class="feature"><div class="feature-icon">🚚</div><div class="feature-title">Livraison Express</div><div class="feature-sub">Partout au Maroc</div></div>
+  <div class="feature"><div class="feature-icon">🔒</div><div class="feature-title">Paiement Sécurisé</div><div class="feature-sub">CMI · Visa · PayPal</div></div>
+  <div class="feature"><div class="feature-icon">↩</div><div class="feature-title">Retour 30 Jours</div><div class="feature-sub">Sans conditions</div></div>
+  <div class="feature"><div class="feature-icon">✦</div><div class="feature-title">Authenticité</div><div class="feature-sub">Certificat inclus</div></div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">✦ AURASHOP</div>
+  <div style="font-size:12px;color:rgba(240,237,232,0.5);max-width:280px;line-height:1.6">L'art du luxe marocain contemporain. Des pièces d'exception, sélectionnées avec passion.</div>
+  <div class="footer-links">
+    <a href="#">À propos</a><a href="#">Contact</a><a href="#">Livraison</a>
+    <a href="#">Retours</a><a href="#">CGV</a><a href="#">Confidentialité</a>
+  </div>
+  <div style="margin-top:24px;font-size:10px;color:rgba(240,237,232,0.3)">© 2026 AURASHOP — Tous droits réservés</div>
+</footer>
+
+<!-- CART OVERLAY -->
+<div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+
+<!-- CART PANEL -->
+<div class="cart-panel" id="cartPanel">
+  <div class="cart-hdr">
+    <div class="cart-title">Mon Panier</div>
+    <button class="cart-close" onclick="closeCart()">×</button>
+  </div>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="cart-footer">
+    <div class="cart-total">
+      <span class="cart-total-label">Total</span>
+      <span class="cart-total-value" id="cartTotal">0 MAD</span>
+    </div>
+    <button class="btn btn-gold btn-full" onclick="openCheckout()">Passer la commande →</button>
+    <button class="btn btn-outline-dark btn-full btn-sm" style="margin-top:8px" onclick="closeCart()">Continuer mes achats</button>
+  </div>
+</div>
+
+<!-- PRODUCT MODAL -->
+<div class="prod-modal-overlay" id="prodModalOverlay" onclick="closeProdModal(event)">
+  <div class="prod-modal" style="position:relative">
+    <button class="prod-modal-close" onclick="closeProdModalDirect()">×</button>
+    <div class="prod-modal-img" id="pmImg"></div>
+    <div class="prod-modal-name" id="pmName"></div>
+    <div class="prod-modal-price" id="pmPrice"></div>
+    <div class="badge-strip" id="pmBadges"></div>
+    <div class="prod-modal-desc" id="pmDesc"></div>
+    <div class="fg"><label class="fl">Quantité</label>
+      <div style="display:flex;align-items:center;gap:16px">
+        <div style="display:flex;align-items:center;gap:10px;background:var(--cream2);border-radius:var(--r3);padding:6px 14px">
+          <button class="qty-btn" onclick="changeModalQty(-1)">−</button>
+          <span id="pmQty" style="font-size:16px;font-weight:500;min-width:24px;text-align:center">1</span>
+          <button class="qty-btn" onclick="changeModalQty(1)">+</button>
+        </div>
+        <span id="pmStock" style="font-size:11px"></span>
+      </div>
+    </div>
+    <div style="display:flex;gap:10px;margin-top:16px">
+      <button class="btn btn-outline-dark" style="flex:0 0 auto;padding:12px" onclick="toggleFav(currentModalProd)" id="pmFavBtn">🤍</button>
+      <button class="btn btn-gold btn-full" id="pmAddBtn" onclick="addFromModal()">Ajouter au panier</button>
+    </div>
+  </div>
+</div>
+
+<!-- CHECKOUT -->
+<div class="checkout-overlay" id="checkoutOverlay">
+  <div class="checkout-modal" id="checkoutContent"></div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- AI ASSISTANT -->
+<div class="ai-float">
+  <div class="ai-chat-box" id="aiBox">
+    <div class="ai-chat-hdr">
+      <span style="font-size:16px">✦</span>
+      <span class="ai-chat-title">Conseillère IA AURASHOP</span>
+      <button onclick="toggleAI()" style="margin-left:auto;background:none;border:none;color:rgba(240,237,232,0.5);cursor:pointer;font-size:16px">×</button>
+    </div>
+    <div class="ai-chat-msgs" id="aiMsgs">
+      <div class="ai-msg bot-name">Conseillère IA</div>
+      <div class="ai-msg bot">Bonjour ! Je suis votre conseillère AURASHOP. Comment puis-je vous aider à trouver la pièce parfaite ?</div>
+    </div>
+    <div class="ai-chat-inp">
+      <input id="aiInput" placeholder="Posez votre question..." onkeydown="if(event.key==='Enter')sendAI()">
+      <button onclick="sendAI()">↗</button>
+    </div>
+  </div>
+  <button class="ai-btn" onclick="toggleAI()">✦</button>
+</div>
+
+<script>
+// ===== DATA =====
+const PRODUCTS=[
+  {id:1,name:'Montre Lumineuse Or',cat:'Montres de Luxe',emoji:'⌚',price:4500,oldPrice:5200,stock:12,desc:'Montre haut de gamme avec boîtier en or 18 carats, bracelet cuir de veau premium. Mouvement suisse automatique COSC certifié. Étanchéité 50m. Livré avec certificat d\'authenticité et boîte AURASHOP.',sku:'AUR-W01',badges:['Or 18k','Suisse','Garantie 2 ans'],new:true,bestseller:false},
+  {id:2,name:"Collier Étoile d'Or",cat:'Bijoux',emoji:'💎',price:2800,oldPrice:null,stock:5,desc:"Collier en or 24 carats avec pendentif étoile serti de 12 diamants naturels VS1. Longueur ajustable 40-45cm. Fermoir sécurisé en or. Livré dans un coffret cadeau AURASHOP.",sku:'AUR-J01',badges:['Or 24k','Diamants VS1','Fait main'],new:false,bestseller:true},
+  {id:3,name:'Sac Cuir Fauve',cat:'Maroquinerie',emoji:'👜',price:6200,oldPrice:7400,stock:8,desc:'Sac à main en cuir pleine fleur, tannage végétal artisanal. Doublure soie, 3 compartiments, 2 poches zippées. Bandoulière amovible. Quincaillerie dorée brossée. Numéro de série unique.',sku:'AUR-L01',badges:['Cuir pleine fleur','Artisanal','Numéroté'],new:true,bestseller:false},
+  {id:4,name:'Parfum Aurore',cat:'Parfumerie',emoji:'🌸',price:890,oldPrice:null,stock:34,desc:"Eau de parfum AURASHOP aux notes de tête de bergamote et fleur d'oranger, coeur de rose centifolia et jasmin, fond d'oud marocain et ambre gris. Concentration 20% - tenue 12h. 75ml.",sku:'AUR-P01',badges:['Oud marocain','75ml','EDP 20%'],new:false,bestseller:true},
+  {id:5,name:'Bracelet Topaze',cat:'Bijoux',emoji:'✨',price:1650,oldPrice:null,stock:18,desc:'Bracelet en argent 925 rhodié avec topaze bleue naturelle 8 carats. Pierre taillée en coussin, sertissage griffe or blanc. Taille ajustable 16-20cm. Certificat gemmologique GIA inclus.',sku:'AUR-J02',badges:['Argent 925','Topaze GIA','Ajustable'],new:true,bestseller:false},
+  {id:6,name:'Ceinture Dorée',cat:'Accessoires',emoji:'🔱',price:980,oldPrice:null,stock:22,desc:'Ceinture en cuir vachette pleine fleur, double couture sellier. Boucle plaquée or 24h inox. Largeur 3.5cm, longueur ajustable. Disponible en 3 couleurs. Marquage à chaud signature.',sku:'AUR-A01',badges:['Cuir vachette','Boucle or','Sellier'],new:false,bestseller:false},
+  {id:7,name:'Écharpe Cachemire',cat:'Accessoires',emoji:'🧣',price:1200,oldPrice:1600,stock:3,desc:"Pure cachemire grade A, tissage jacquard à la main. Fils 2 épaisseurs, ultra-doux au toucher. Dimensions 190×70cm. Teinture naturelle. Motif géométrique inspiré du zellige marocain.",sku:'AUR-A02',badges:['Cachemire pur','Tissage main','Zellige'],new:false,bestseller:false},
+  {id:8,name:'Bague Rubis Royal',cat:'Bijoux',emoji:'💍',price:3800,oldPrice:null,stock:4,desc:'Bague solitaire or 18k avec rubis birman naturel 1.5 carats. Pierre de couleur rouge intense, certifiée GRS. Sertissage pavé de 18 diamants H/VS. Taille personnalisable sur commande.',sku:'AUR-J03',badges:['Rubis Birmanie','Or 18k','GRS certifié'],new:true,bestseller:true},
+];
+
+let CART=[];
+let FAVORITES=new Set();
+let currentModalProd=null;
+let modalQty=1;
+let checkoutStep=1;
+let currentCat='all';
+
+function fmt(n){return Number(n).toLocaleString('fr-MA');}
+
+// TOAST
+let toastTimer;
+function showToast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>t.classList.remove('show'),3200);
+}
+
+// SEARCH / FILTER
+function toggleSearch(){
+  const sb=document.getElementById('searchBar');
+  sb.style.display=sb.style.display==='none'?'block':'none';
+  if(sb.style.display==='block')sb.querySelector('input').focus();
+}
+function filterProducts(q){
+  q=q.toLowerCase();
+  const prods=q?PRODUCTS.filter(p=>p.name.toLowerCase().includes(q)||p.cat.toLowerCase().includes(q)):PRODUCTS;
+  renderGrid(prods);
+}
+function filterCat(cat,el){
+  currentCat=cat;
+  document.querySelectorAll('.cat-pill').forEach(p=>p.classList.remove('active'));
+  el.classList.add('active');
+  const prods=cat==='all'?PRODUCTS:PRODUCTS.filter(p=>p.cat===cat);
+  renderGrid(prods);
+}
+function scrollToProducts(){document.getElementById('productsSection').scrollIntoView({behavior:'smooth'});}
+
+// RENDER GRID
+function renderGrid(prods){
+  document.getElementById('productGrid').innerHTML=prods.map(p=>`
+    <div class="product-card" onclick="openProd(${p.id})">
+      <div class="product-img">
+        ${p.new?'<span class="product-badge">Nouveau</span>':''}
+        ${p.bestseller?'<span class="product-badge" style="background:var(--dark);color:var(--gold)">✦ Best</span>':''}
+        <span style="font-size:44px">${p.emoji}</span>
+        <div class="product-fav" onclick="event.stopPropagation();toggleFav(${p.id})" id="fav-${p.id}">${FAVORITES.has(p.id)?'❤️':'🤍'}</div>
+      </div>
+      <div class="product-body">
+        <div class="product-name">${p.name}</div>
+        <div class="product-sub">${p.cat}</div>
+        <div>
+          <span class="product-price">${fmt(p.price)} MAD</span>
+          ${p.oldPrice?`<span class="product-old">${fmt(p.oldPrice)}</span>`:''}
+        </div>
+        <div class="product-stock ${p.stock>10?'stock-ok':p.stock>0?'stock-low':'stock-out'}">
+          ${p.stock>10?'✓ En stock':p.stock>0?`⚠ ${p.stock} restants`:'✗ Épuisé'}
+        </div>
+        <button class="add-btn" onclick="event.stopPropagation();addToCart(${p.id})" ${p.stock===0?'disabled':''}>
+          ${p.stock===0?'Épuisé':'+ Ajouter au panier'}
+        </button>
+      </div>
+    </div>
+  `).join('');
+}
+
+// PRODUCT MODAL
+function openProd(id){
+  const p=PRODUCTS.find(x=>x.id===id);
+  if(!p)return;
+  currentModalProd=id;
+  modalQty=1;
+  document.getElementById('pmImg').innerHTML=`<span style="font-size:72px">${p.emoji}</span>`;
+  document.getElementById('pmName').textContent=p.name;
+  document.getElementById('pmPrice').textContent=fmt(p.price)+' MAD';
+  document.getElementById('pmQty').textContent=modalQty;
+  document.getElementById('pmBadges').innerHTML=p.badges.map(b=>`<span class="mini-badge">${b}</span>`).join('');
+  document.getElementById('pmDesc').textContent=p.desc;
+  document.getElementById('pmStock').textContent=p.stock>10?'✓ En stock':p.stock>0?`⚠ ${p.stock} restants`:'✗ Épuisé';
+  document.getElementById('pmStock').className=`product-stock ${p.stock>10?'stock-ok':p.stock>0?'stock-low':'stock-out'}`;
+  document.getElementById('pmFavBtn').textContent=FAVORITES.has(id)?'❤️':'🤍';
+  document.getElementById('pmAddBtn').disabled=p.stock===0;
+  document.getElementById('pmAddBtn').textContent=p.stock===0?'Épuisé':'Ajouter au panier';
+  document.getElementById('prodModalOverlay').classList.add('open');
+}
+function closeProdModal(e){if(e.target===document.getElementById('prodModalOverlay'))document.getElementById('prodModalOverlay').classList.remove('open');}
+function closeProdModalDirect(){document.getElementById('prodModalOverlay').classList.remove('open');}
+function changeModalQty(d){
+  const p=PRODUCTS.find(x=>x.id===currentModalProd);
+  if(!p)return;
+  modalQty=Math.max(1,Math.min(p.stock,modalQty+d));
+  document.getElementById('pmQty').textContent=modalQty;
+}
+function addFromModal(){
+  if(!currentModalProd)return;
+  for(let i=0;i<modalQty;i++)addToCart(currentModalProd);
+  closeProdModalDirect();
+}
+
+// FAVORITES
+function toggleFav(id){
+  if(FAVORITES.has(id)){FAVORITES.delete(id);showToast('Retiré des favoris');}
+  else{FAVORITES.add(id);showToast('❤️ Ajouté aux favoris');}
+  const btn=document.getElementById('fav-'+id);
+  if(btn)btn.textContent=FAVORITES.has(id)?'❤️':'🤍';
+  if(currentModalProd===id)document.getElementById('pmFavBtn').textContent=FAVORITES.has(id)?'❤️':'🤍';
+}
+
+// CART
+function addToCart(id){
+  const p=PRODUCTS.find(x=>x.id===id);
+  if(!p||p.stock===0)return;
+  const ex=CART.find(c=>c.id===id);
+  if(ex){
+    if(ex.qty<p.stock){ex.qty++;showToast(`✓ Quantité mise à jour — ${p.name}`);}
+    else{showToast(`Stock maximum atteint (${p.stock} u.)`);return;}
+  }else{
+    CART.push({id,qty:1});
+    showToast(`✓ ${p.name} ajouté au panier`);
+  }
+  updateCartBadge();
+  renderCart();
+}
+function removeFromCart(id){
+  CART=CART.filter(c=>c.id!==id);
+  updateCartBadge();
+  renderCart();
+}
+function changeCartQty(id,d){
+  const item=CART.find(c=>c.id===id);
+  const prod=PRODUCTS.find(x=>x.id===id);
+  if(!item||!prod)return;
+  item.qty=Math.max(1,Math.min(prod.stock,item.qty+d));
+  renderCart();
+}
+function updateCartBadge(){
+  const total=CART.reduce((a,b)=>a+b.qty,0);
+  const badge=document.getElementById('cartCount');
+  badge.textContent=total;
+  badge.style.display=total>0?'flex':'none';
+}
+function getCartTotal(){return CART.reduce((a,b)=>{const p=PRODUCTS.find(x=>x.id===b.id);return a+(p?p.price*b.qty:0);},0);}
+function renderCart(){
+  const container=document.getElementById('cartItems');
+  if(CART.length===0){
+    container.innerHTML=`<div class="empty-cart"><span class="empty-cart-icon">🛍</span><div style="font-size:16px;font-weight:500;margin-bottom:8px">Votre panier est vide</div><div style="font-size:12px;color:var(--text3)">Découvrez notre sélection de pièces d'exception</div></div>`;
+    document.getElementById('cartTotal').textContent='0 MAD';
+    return;
+  }
+  container.innerHTML=CART.map(item=>{
+    const p=PRODUCTS.find(x=>x.id===item.id);
+    if(!p)return'';
+    return`<div class="cart-item">
+      <div class="cart-item-img">${p.emoji}</div>
+      <div class="cart-item-info">
+        <div class="cart-item-name">${p.name}</div>
+        <div class="cart-item-price">${fmt(p.price*item.qty)} MAD</div>
+        <div class="cart-qty">
+          <button class="qty-btn" onclick="changeCartQty(${p.id},-1)">−</button>
+          <span class="qty-val">${item.qty}</span>
+          <button class="qty-btn" onclick="changeCartQty(${p.id},1)">+</button>
+          <button class="cart-item-remove" onclick="removeFromCart(${p.id})">🗑</button>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+  document.getElementById('cartTotal').textContent=fmt(getCartTotal())+' MAD';
+}
+function openCart(){
+  renderCart();
+  document.getElementById('cartPanel').classList.add('open');
+  document.getElementById('cartOverlay').classList.add('show');
+}
+function closeCart(){
+  document.getElementById('cartPanel').classList.remove('open');
+  document.getElementById('cartOverlay').classList.remove('show');
+}
+
+// CHECKOUT
+function openCheckout(){
+  if(CART.length===0){showToast('Votre panier est vide');return;}
+  checkoutStep=1;
+  closeCart();
+  renderCheckout();
+  document.getElementById('checkoutOverlay').classList.add('open');
+}
+function renderCheckout(){
+  const total=getCartTotal();
+  const shipping=total>=500?0:50;
+  const grandTotal=total+shipping;
+  const steps={
+    1:`
+    <div class="checkout-hdr"><div><div class="checkout-step">Étape 1/3</div><div class="checkout-title">Livraison</div></div></div>
+    <div class="checkout-body">
+      <div class="fg"><label class="fl">Prénom & Nom</label><input class="fi" placeholder="Fatima Alami" id="co-name"></div>
+      <div class="fi-row">
+        <div class="fg"><label class="fl">Téléphone</label><input class="fi" placeholder="+212 6xx xxx xxx" id="co-phone"></div>
+        <div class="fg"><label class="fl">Email</label><input class="fi" type="email" placeholder="email@domaine.ma" id="co-email"></div>
+      </div>
+      <div class="fg"><label class="fl">Adresse</label><input class="fi" placeholder="N°, Rue, Quartier" id="co-addr"></div>
+      <div class="fi-row">
+        <div class="fg"><label class="fl">Ville</label>
+          <select class="fi" id="co-city">
+            <option>Casablanca</option><option>Rabat</option><option>Marrakech</option><option>Fès</option><option>Tanger</option><option>Agadir</option>
+          </select>
+        </div>
+        <div class="fg"><label class="fl">Code Postal</label><input class="fi" placeholder="20000" id="co-zip"></div>
+      </div>
+      <div style="background:var(--cream2);border-radius:var(--r2);padding:13px;font-size:12px;display:flex;justify-content:space-between;margin-bottom:16px">
+        <span style="color:var(--text2)">Frais de livraison</span>
+        <span style="color:${shipping===0?'var(--success)':'var(--text)'};font-weight:500">${shipping===0?'Gratuit':fmt(shipping)+' MAD'}</span>
+      </div>
+      <button class="btn btn-gold btn-full" onclick="checkoutStep=2;renderCheckout()">Continuer vers le paiement →</button>
+      <button class="btn btn-outline-dark btn-full btn-sm" style="margin-top:8px" onclick="document.getElementById('checkoutOverlay').classList.remove('open')">Annuler</button>
+    </div>`,
+    2:`
+    <div class="checkout-hdr"><div><div class="checkout-step">Étape 2/3</div><div class="checkout-title">Paiement</div></div></div>
+    <div class="checkout-body">
+      <div class="order-summary">
+        ${CART.map(item=>{const p=PRODUCTS.find(x=>x.id===item.id);return p?`<div style="display:flex;justify-content:space-between;font-size:12px;padding:4px 0"><span style="color:var(--text2)">${p.emoji} ${p.name} ×${item.qty}</span><span>${fmt(p.price*item.qty)} MAD</span></div>`:''}).join('')}
+        <div style="border-top:1px solid var(--cream3);padding-top:8px;margin-top:8px;display:flex;justify-content:space-between;font-weight:500"><span>Total</span><span style="font-family:'Cormorant Garamond',serif;font-size:18px">${fmt(grandTotal)} MAD</span></div>
+      </div>
+      <div class="fg"><label class="fl">Méthode de paiement</label>
+        <div style="display:flex;flex-direction:column;gap:8px">
+          ${[{v:'cmi',l:'🏦 CMI / Visa / Mastercard'},{v:'paypal',l:'💙 PayPal'},{v:'virement',l:'🔄 Virement Bancaire'}].map((m,i)=>`
+          <label style="display:flex;align-items:center;gap:10px;background:white;border:1px solid var(--cream3);border-radius:var(--r2);padding:12px;cursor:pointer">
+            <input type="radio" name="payment" value="${m.v}" ${i===0?'checked':''} style="accent-color:var(--gold)">
+            <span style="font-size:13px">${m.l}</span>
+          </label>`).join('')}
+        </div>
+      </div>
+      <div id="cardFields">
+        <div class="fg"><label class="fl">Numéro de carte</label><input class="fi" placeholder="•••• •••• •••• ••••" maxlength="19" id="co-card"></div>
+        <div class="fi-row">
+          <div class="fg"><label class="fl">Expiration</label><input class="fi" placeholder="MM/AA" maxlength="5" id="co-exp"></div>
+          <div class="fg"><label class="fl">CVV</label><input class="fi" placeholder="•••" maxlength="3" id="co-cvv" type="password"></div>
+        </div>
+      </div>
+      <button class="btn btn-gold btn-full" onclick="processPayment()">✦ Confirmer la commande — ${fmt(grandTotal)} MAD</button>
+      <button class="btn btn-outline-dark btn-full btn-sm" style="margin-top:8px" onclick="checkoutStep=1;renderCheckout()">← Retour</button>
+    </div>`,
+    3:`
+    <div class="checkout-body">
+      <div class="success-screen">
+        <span class="success-icon">✦</span>
+        <div class="success-title">Commande Confirmée !</div>
+        <div style="font-size:13px;color:var(--text2);margin-bottom:8px">Merci pour votre achat AURASHOP</div>
+        <div style="font-family:monospace;font-size:12px;color:var(--gold);background:var(--cream2);padding:8px 16px;border-radius:var(--r2);display:inline-block;margin-bottom:20px">ORD-${2850+Math.floor(Math.random()*50)}</div>
+        <div style="font-size:12px;color:var(--text3);line-height:1.6;margin-bottom:24px">Vous recevrez un email de confirmation.<br>Livraison estimée: 2-4 jours ouvrés.</div>
+        <button class="btn btn-gold" onclick="document.getElementById('checkoutOverlay').classList.remove('open');CART=[];updateCartBadge();renderGrid(PRODUCTS)">Continuer mes achats</button>
+      </div>
+    </div>`
+  };
+  document.getElementById('checkoutContent').innerHTML=steps[checkoutStep]||steps[1];
+}
+function processPayment(){
+  const btn=document.querySelector('#checkoutContent .btn-gold');
+  if(btn){btn.textContent='⏳ Traitement en cours...';btn.disabled=true;}
+  setTimeout(()=>{checkoutStep=3;renderCheckout();},1800);
+}
+
+// AI ASSISTANT
+let aiOpen=false;
+function toggleAI(){
+  aiOpen=!aiOpen;
+  document.getElementById('aiBox').classList.toggle('open',aiOpen);
+}
+function sendAI(){
+  const inp=document.getElementById('aiInput');
+  const msgs=document.getElementById('aiMsgs');
+  const q=inp.value.trim();
+  if(!q)return;
+  inp.value='';
+  msgs.innerHTML+=`<div class="ai-msg usr">${q}</div>`;
+  msgs.innerHTML+=`<div class="ai-msg bot" id="ai-thinking"><div class="thinking-dots"><div class="t-dot"></div><div class="t-dot"></div><div class="t-dot"></div></div></div>`;
+  msgs.scrollTop=msgs.scrollHeight;
+  const cartItems=CART.map(c=>{const p=PRODUCTS.find(x=>x.id===c.id);return p?`${p.name} x${c.qty}`:''}).join(', ');
+  const ctx=`Boutique AURASHOP — luxe marocain. Produits disponibles: ${PRODUCTS.map(p=>`${p.name} (${p.price} MAD, stock: ${p.stock})`).join('; ')}. Panier client actuel: ${cartItems||'vide'}. Favoris: ${[...FAVORITES].map(id=>PRODUCTS.find(p=>p.id===id)?.name).join(', ')||'aucun'}.`;
+  fetch('https://api.anthropic.com/v1/messages',{
+    method:'POST',
+    headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({
+      model:'claude-sonnet-4-20250514',max_tokens:1000,
+      system:`Tu es une conseillère de vente IA de la boutique AURASHOP, une maison de luxe marocaine. ${ctx} Réponds en français, avec élégance et professionnalisme, de façon concise (2-3 phrases). Aide le client à trouver le produit parfait, conseille selon ses besoins, et mentionne les prix réels.`,
+      messages:[{role:'user',content:q}]
+    })
+  })
+  .then(r=>r.json())
+  .then(d=>{
+    const rep=d.content?.[0]?.text||'Je suis là pour vous aider à trouver la pièce parfaite.';
+    const el=document.getElementById('ai-thinking');
+    if(el){el.innerHTML=rep;el.id='';}
+    msgs.scrollTop=msgs.scrollHeight;
+  })
+  .catch(()=>{
+    const el=document.getElementById('ai-thinking');
+    const fallbacks={'montre':'Notre Montre Lumineuse Or à 4 500 MAD est un chef-d\'œuvre horloger suisse, idéale pour un cadeau exceptionnel.','bijou':'Pour les bijoux, notre Collier Étoile d\'Or (2 800 MAD) et le Bracelet Topaze (1 650 MAD) sont nos meilleures ventes.','parfum':'Notre Parfum Aurore à 890 MAD, aux notes de rose et oud marocain, est notre signature olfactive.'};
+    const ans=Object.entries(fallbacks).find(([k])=>q.toLowerCase().includes(k))?.[1]||"Je vous conseille de découvrir notre collection complète. Chaque pièce AURASHOP est sélectionnée pour son excellence.";
+    if(el){el.textContent=ans;el.id='';}
+    msgs.scrollTop=msgs.scrollHeight;
+  });
+}
+
+// INIT
+renderGrid(PRODUCTS);
+</script>
+</body>
+</html>
